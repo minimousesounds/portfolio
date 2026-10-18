@@ -8,7 +8,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font: 400 17px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
 .nav a { text-decoration: none; margin-right: 20px; color: var(--muted); }
