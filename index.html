@@ -3,11 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="" data-i18n="content:meta.desc">
   <title data-i18n="meta.title">Тимур Шафигуллин, Product / UI-UX дизайнер</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <main></main>
+  <div class="wrap">
+    <nav class="nav">
+      <div>
+        <a href="#cases" data-i18n="nav.cases">Кейсы</a>
+        <a href="#exp" data-i18n="nav.exp">Опыт</a>
+        <a href="#contact" data-i18n="nav.contact">Контакты</a>
+      </div>
+      <div class="lang">
+        <button data-lang-btn="ru" aria-pressed="true">RU</button>
+        <button data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+  <main class="wrap">
+    <header class="hero">
+      <h1 data-i18n="hero.title">Тимур Шафигуллин, Product / UI-UX дизайнер</h1>
+      <p data-i18n="hero.sub"></p>
+      <a class="btn" href="#cases" data-i18n="hero.cta1"></a>
+      <a class="btn ghost" href="#contact" data-i18n="hero.cta2"></a>
+    </header>
+    <section id="cases">
+      <h2 data-i18n="cases.h"></h2>
+      <div class="cases">
+        <a class="card" href="case/kama-filter.html">
+          <img src="assets/img/kama-filter/cover.jpg" alt="Kama Filter" width="1600" height="900">
+          <div class="body"><h3 data-i18n="kama.title"></h3><p data-i18n="kama.lead"></p></div>
+        </a>
+        <a class="card" href="case/train.html">
+          <img src="assets/img/train/cover.jpg" alt="Train" width="1600" height="900">
+          <div class="body"><h3 data-i18n="train.title"></h3><p data-i18n="train.lead"></p></div>
+        </a>
+        <a class="card" href="case/chatbot-old.html">
+          <img src="assets/img/chatbot-old/cover.jpg" alt="Chatbot" width="1600" height="900">
+          <div class="body"><h3 data-i18n="gaz.title"></h3><p data-i18n="gaz.lead"></p></div>
+        </a>
+      </div>
+    </section>
+    <section id="exp">
+      <h2 data-i18n="exp.h"></h2>
+      <div class="job"><div class="when" data-i18n="exp.1.when"></div><div><h3 data-i18n="exp.1.title"></h3><p data-i18n="exp.1.text"></p></div></div>
+      <div class="job"><div class="when" data-i18n="exp.2.when"></div><div><h3 data-i18n="exp.2.title"></h3><p data-i18n="exp.2.text"></p></div></div>
+      <div class="job"><div class="when" data-i18n="exp.3.when"></div><div><h3 data-i18n="exp.3.title"></h3><p data-i18n="exp.3.text"></p></div></div>
+      <div class="job"><div class="when" data-i18n="exp.4.when"></div><div><h3 data-i18n="exp.4.title"></h3><p data-i18n="exp.4.text"></p></div></div>
+    </section>
+    <section>
+      <h2 data-i18n="skills.h"></h2>
+      <ul class="chips">
+        <li data-i18n="skills.1"></li><li data-i18n="skills.2"></li><li data-i18n="skills.3"></li>
+        <li data-i18n="skills.4"></li><li data-i18n="skills.5"></li><li data-i18n="skills.6"></li><li data-i18n="skills.7"></li>
+      </ul>
+    </section>
+    <section id="contact">
+      <h2 data-i18n="contact.h"></h2>
+      <p data-i18n="contact.text"></p>
+      <a class="btn" href="https://t.me/red_wake_1" data-i18n="contact.tg"></a>
+      <a class="btn ghost" href="mailto:minimousesounds@gmail.com" data-i18n="contact.mail"></a>
+    </section>
+  </main>
+  <footer class="wrap"><span data-i18n="footer.text"></span></footer>
   <script src="assets/js/strings.js"></script>
   <script src="assets/js/i18n.js"></script>
 </body>
