@@ -47,6 +47,7 @@ h2 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: v
 .block p { max-width: 720px; }
 .shots { display: grid; gap: 16px; margin-top: 24px; }
 .shots img { width: 100%; background: var(--surface); }
+.shots.narrow img { max-width: 560px; }
 footer { padding: 48px 0 72px; border-top: 1px solid var(--line); color: var(--muted); }
 @media (min-width: 760px) {
   :root { --gutter: 32px; }
