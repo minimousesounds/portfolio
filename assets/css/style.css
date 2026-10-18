@@ -56,4 +56,10 @@ footer { padding: 48px 0 72px; border-top: 1px solid var(--line); color: var(--m
   .job { grid-template-columns: 220px 1fr; gap: 24px; }
   .shots.two { grid-template-columns: 1fr 1fr; }
 }
-@media print { body { background: #fff; color: #000; } }
+@page { size: 1280px 1810px; margin: 0; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html { scroll-behavior: auto; }
+  img, .job, .card, .meta > div { break-inside: avoid; }
+  .nav .lang, .nav a[href^="#"] { display: none; }
+}
