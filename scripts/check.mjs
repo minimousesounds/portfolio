@@ -15,7 +15,7 @@ for (const k of ru) if (!(k in S.en)) fail(`нет EN для ${k}`);
 for (const k of en) if (!(k in S.ru)) fail(`нет RU для ${k}`);
 for (const k of ru) if (!S.ru[k].trim() || !S.en[k]?.trim()) fail(`пустой текст ${k}`);
 
-const pages = ['index.html', ...fs.readdirSync(path.join(root, 'case')).map((f) => 'case/' + f)];
+const pages = ['index.html', 'work.html', ...fs.readdirSync(path.join(root, 'case')).map((f) => 'case/' + f)];
 for (const p of pages) {
   const html = fs.readFileSync(path.join(root, p), 'utf8');
   for (const m of html.matchAll(/data-i18n(?:-attr)?="([^"]+)"/g)) {
