@@ -43,7 +43,7 @@
 
   function mount(el) {
     var n = el.dataset.f, S = SIZE[n], o = FLAT[n] ? 0 : PAD, c = document.createElement('canvas'), A = S[1] / S[0];
-    c.style.cssText = 'aspect-ratio:' + S[0] + '/' + S[1] + (o ? ';width:' + (100 + 200 * o) + '%;margin:' + (-100 * o * A) + '% ' + (-100 * o) + '%' : ''); el.appendChild(c);
+    el.style.setProperty('--a', S[0] / S[1]); c.style.cssText = 'aspect-ratio:' + S[0] + '/' + S[1] + (o ? ';width:' + (100 + 200 * o) + '%;margin:' + (-100 * o * A) + '% ' + (-100 * o) + '%' : ''); el.appendChild(c);
     var d = { n: n, el: el, c: c, x: c.getContext('2d'), A: A, o: o, bg: el.dataset.bg, key: '', near: false, on: false };
     items.push(d);
     new IntersectionObserver(function (e) { d.near = e[0].isIntersecting; if (d.near) load(n); }, { rootMargin: '110% 0px' }).observe(el.parentElement);
@@ -74,7 +74,8 @@
     var l = trail[0]; if (cur.on && (!l || Math.hypot(l[0] - cur.x, l[1] - cur.y) > r * .45)) trail.unshift([cur.x, cur.y, n]); while (trail.length && (trail.length > NP - 1 || n - trail[trail.length - 1][2] > 1100)) trail.pop();
     blobs = []; if (head > .02) blobs.push([cur.x, cur.y, r * head]); for (i = 0; i < trail.length; i++) { var q = 1 - (n - trail[i][2]) / 1100; if (q > 0) blobs.push([trail[i][0], trail[i][1], r * .62 * Math.sqrt(q)]); }
   }
-  function point(e) { cur.x = e.clientX; cur.y = e.clientY; cur.on = 1; }
+  // пальцем страницу листают, поэтому негатив только от мыши и пера
+  function point(e) { if (e.pointerType === 'touch') return; cur.x = e.clientX; cur.y = e.clientY; cur.on = 1; }
   addEventListener('pointermove', point); addEventListener('pointerdown', point);
   ['pointerup', 'pointercancel'].forEach(function (k) { addEventListener(k, function (e) { if (e.pointerType === 'touch') cur.on = 0; }); });
   document.documentElement.addEventListener('pointerleave', function () { cur.on = 0; });

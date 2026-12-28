@@ -3,6 +3,10 @@
   var root = document.documentElement, L = window.LETTERS, still = L.still, S = window.STRINGS, page = document.body.dataset.page;
   function $(s, e) { return (e || document).querySelector(s); }
   function all(s, e) { return [].slice.call((e || document).querySelectorAll(s)); }
+  // на телефоне адресная строка то прячется, то выезжает и меняет высоту окна. Высоту разделов закрепляем и пересчитываем только при повороте экрана
+  var touch = matchMedia('(pointer:coarse)').matches, VH = innerHeight, VW = innerWidth;
+  function size() { VH = innerHeight; VW = innerWidth; if (touch && VH > 200) root.style.setProperty('--H', VH + 'px'); }
+  size(); addEventListener('resize', function () { if (!touch || innerWidth !== VW || VH < 200) size(); });
   var NS = 'http://www.w3.org/2000/svg', words = all('.nb'), lang = '';
 
   // дрожащий текст: три фильтра по очереди
@@ -95,13 +99,13 @@
   function frame(n) {
     requestAnimationFrame(frame); var dt = Math.min(.05, (n - last) / 1000); last = n; if (busy) return;
     movers.forEach(function (o) {
-      var r = o.s.getBoundingClientRect(), H = innerHeight; if (r.bottom < -H * .5 || r.top > H * 1.5) { if (o.q) { o.q = 0; o.on = false; } return; }
-      var v = (Math.min(H, r.bottom) - Math.max(0, r.top)) / Math.min(H, r.height), go = n > 350 && v > (o.on ? .4 : .5); if (go !== o.on) { o.on = go; if (go && o.q <= 0) o.side = 1; if (!go && o.q >= 1) o.side = r.top > 0 ? 1 : 2; }
+      var r = o.s.getBoundingClientRect(), H = VH; if (touch && o.q >= 1) return; if (r.bottom < -H * .5 || r.top > H * 1.5) { if (o.q) { o.q = 0; o.on = false; } return; }
+      var v = (Math.min(H, r.bottom) - Math.max(0, r.top)) / Math.min(H, r.height), go = n > 350 && (touch ? o.on || v > .3 : v > (o.on ? .4 : .5)); if (go !== o.on) { o.on = go; if (go && o.q <= 0) o.side = 1; if (!go && o.q >= 1) o.side = r.top > 0 ? 1 : 2; }
       o.q = still ? 1 : Math.max(0, Math.min(1, o.q + (go ? dt : -dt * 1.5) / o.m[4])); var e = Math.pow(1 - o.q, 3), k = o.side === 2 ? 2 : 0; if (o.side === 2 && go && o.q >= 1) o.side = 1;
       var hop = o.run && o.q > 0 && o.q < 1 ? -Math.abs(Math.sin(o.q * 13)) * 30 * (1 - o.q) : 0;
       tf(o.e, e < .0005 ? 'none' : 'translate(' + (o.m[k] * e * innerWidth).toFixed(1) + 'px,' + (o.m[k + 1] * e * H + hop).toFixed(1) + 'px)');
     });
-    if (exp && exp._on && !still) { var z = Math.max(0, Math.min(1, -exp.getBoundingClientRect().top / innerHeight)); tf(crowd, 'translateY(' + (-z * 4).toFixed(2) + 'vh) scale(' + (1.7 - z * .66).toFixed(4) + ')'); }
+    if (exp && exp._on && !still) { var z = Math.max(0, Math.min(1, -exp.getBoundingClientRect().top / VH)); tf(crowd, 'translateY(' + (-z * .04 * VH).toFixed(1) + 'px) scale(' + (1.7 - z * .66).toFixed(4) + ')'); }
     if (hot || fire > .01) breathe(n);
     INK.frame(n, dt);
   }
