@@ -24,6 +24,11 @@ const cases = work.split('<article').slice(1).map((a) => ({
   fig: a.match(/<p class="fig rv">.*?data-to="(\d+)"/s)[1],
 }));
 
+// перед какими кейсами на странице стоит заголовок группы
+const groupAt = {};
+let seen = 0;
+for (const m of work.matchAll(/<article|class="wgroup" id="(g\d)"/g)) { if (m[1]) groupAt[seen] = m[1]; else seen++; }
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const css = `
@@ -51,9 +56,12 @@ p { margin: 0 0 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 40px; }
 .chips li { border: 1px solid #2a2a2a; padding: 4px 14px; font-size: 16px; }
 .toc { list-style: none; padding: 0; margin: 0; }
-.toc li { display: grid; grid-template-columns: 48px 1fr; border-top: 1px solid #2a2a2a; padding: 16px 0; }
+.toc li { display: grid; grid-template-columns: 48px 1fr; border-top: 1px solid #2a2a2a; padding: 9px 0; }
+.toc .g { display: block; border: 0; padding: 14px 0 6px; color: #9a9a94; font-size: 15px; }
+.toc .g:first-child { padding-top: 0; }
+.toc h3 { font-size: 19px; line-height: 1.3; }
 .toc b { color: #ffcc00; }
-.toc span { display: block; color: #9a9a94; font-size: 16px; font-weight: 400; }
+.toc span { display: block; color: #9a9a94; font-size: 15px; font-weight: 400; }
 .case { display: grid; grid-template-columns: 560px 1fr; gap: 56px; }
 .case dt { color: #ffcc00; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
 .case dd { margin: 4px 0 18px; font-size: 17px; line-height: 1.45; }
@@ -86,7 +94,7 @@ function build(lang) {
 
   pages.push(`<div class="cols"><div>
       <p class="tag">${t('cases.h')}</p>
-      <ul class="toc">${cases.map((c, i) => `<li><b>0${i + 1}</b><h3>${t(`c${i + 1}.title`)}<span>${t(`l${i + 1}`)}</span></h3></li>`).join('')}</ul>
+      <ul class="toc">${cases.map((c, i) => `${groupAt[i] ? `<li class="g">${t(groupAt[i] + '.h')}</li>` : ''}<li><b>0${i + 1}</b><h3>${t(`c${i + 1}.title`)}<span>${t(`l${i + 1}`)}</span></h3></li>`).join('')}</ul>
     </div><div>
       <p class="tag">${t('team.h')}</p>
       <ul class="chips">${[1, 2, 3, 4].map((i) => `<li>${t('team.' + i)}</li>`).join('')}</ul>

@@ -84,3 +84,9 @@ h2.sub { margin: 64px 0 32px; }
 .zoom .view img { margin: auto; max-width: 100%; max-height: 100%; }
 .zoom .view.full img { max-width: none; max-height: none; width: 1920px; cursor: zoom-out; }
 .zoom .view img { cursor: zoom-in; }
+/* группы кейсов */
+.ghead { margin: 72px 0 24px; }
+#cases h2 + .ghead { margin-top: 0; }
+.ghead h3 { font-size: 28px; line-height: 1.2; margin: 0; }
+.ghead p { margin: 8px 0 0; color: var(--muted); max-width: 560px; }
+.cases.even .card:first-child { grid-column: auto; }
