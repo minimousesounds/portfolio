@@ -9,9 +9,9 @@ p,h1,h2,h3,ul,dl,dd{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:4px solid var(--fg);outline-offset:4px}
 .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* цвета раздела: фон, текст, акцент. В негативе они меняются местами */
+/* цвета раздела: фон, текст, акцент. В негативе, то есть в английской версии, чёрный и белый меняются местами, красный остаётся */
 .w{--bg:var(--w);--fg:var(--k);--ac:var(--r)}.r{--bg:var(--r);--fg:var(--w);--ac:var(--k)}.k{--bg:var(--k);--fg:var(--w);--ac:var(--r)}
-.neg .w,.neg .r{--bg:var(--k);--fg:var(--w);--ac:var(--r)}.neg .k{--bg:var(--w);--fg:var(--k);--ac:var(--r)}
+.neg body{background:var(--k)}.neg .w{--bg:var(--k);--fg:var(--w);--ac:var(--r)}.neg .r{--bg:var(--r);--fg:var(--w);--ac:var(--w)}.neg .r .nb{color:var(--k)}.neg .k{--bg:var(--w);--fg:var(--k);--ac:var(--r)}
 section{position:relative;container-type:size;height:max(calc(var(--H)*1),600px);overflow:hidden;background:var(--bg);color:var(--fg)}
 .bo{position:absolute;pointer-events:none;z-index:2}.bo canvas{display:block;width:100%}
 .nb{position:absolute;overflow:visible}
@@ -50,7 +50,7 @@ section{position:relative;container-type:size;height:max(calc(var(--H)*1),600px)
 /* опыт */
 #exp{container-type:normal;height:auto;overflow:visible}.pin{position:sticky;top:0;height:var(--H);overflow:hidden}
 .crowd{width:100vw;min-width:calc(var(--H)*1.44);transform-origin:40% 40%;will-change:transform}.crowd .bo{position:relative}
-#exp .ttl{left:3vw;top:calc(var(--H)*0.06);height:calc(var(--H)*0.34);max-width:94vw;z-index:3;}#exp .ttl .i polygon{fill:var(--fg);stroke:var(--fg)}
+#exp .ttl{left:3vw;top:calc(var(--H)*0.06);height:calc(var(--H)*0.34);max-width:94vw;z-index:3;}#exp .ttl .i polygon{fill:var(--fg);stroke:var(--fg)}.neg #exp .ttl .i polygon{fill:var(--k);stroke:var(--k)}
 .papers{position:relative;z-index:4;margin-top:calc(var(--H)*-0.3);padding:0 3vw calc(var(--H)*0.16);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--H)*0.05) 3vw;align-items:start}
 .paper{background:var(--w);color:var(--k);padding:34px 38px 38px;transform:rotate(-1deg)}.paper:nth-child(even){transform:rotate(1.2deg) translateY(calc(var(--H)*0.07))}.paper:nth-child(3){transform:rotate(.7deg)}.paper.dark{background:var(--k);color:var(--w)}
 .neg .paper{background:var(--k);color:var(--w)}.neg .paper.dark{background:var(--w);color:var(--k)}
@@ -71,7 +71,7 @@ section{position:relative;container-type:size;height:max(calc(var(--H)*1),600px)
 #head .art{right:3cqw;top:8cqh;width:min(46cqw,120cqh)}#head.on-ticket .art{right:auto;left:auto;right:0;transform-origin:50% 0}
 #head.on-map .art{width:min(74cqw,150cqh);right:-8cqw;top:4cqh}#head.on-autotests .art{width:min(49cqw,120cqh);right:0;top:auto;bottom:-6cqh}#head.on-autotests .ttl{max-width:56cqw}#head.on-autotests h1{width:44cqw}#head.on-panel .art,#head.on-train .art{width:min(38cqw,84cqh);right:7cqw}#head.on-train .art{width:min(40cqw,69cqh);top:auto;bottom:2cqh}#head.on-system .art{width:min(40cqw,84cqh)}
 #story{container-type:normal;height:auto;padding:calc(var(--H)*0.07) 3vw calc(var(--H)*0.09);z-index:3}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 3.4vw}.col h2,.more h2{font-size:34px;line-height:1.1;margin-bottom:12px;color:var(--ac)}.k .col h2,.k .more h2{color:#ff3a42}.neg .w .col h2,.neg .r .col h2{color:#ff3a42}.neg .k .col h2{color:var(--r)}.col p+p{margin-top:.7em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 3.4vw}.col h2,.more h2{font-size:34px;line-height:1.1;margin-bottom:12px;color:var(--ac)}.k .col h2,.k .more h2{color:#ff3a42}.neg .w .col h2,.neg .w .more h2{color:#ff3a42}.neg .k .col h2,.neg .k .more h2{color:var(--r)}.col p+p{margin-top:.7em}
 .facts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 6vw;margin:calc(var(--H)*0.07) 0}.fig{display:flex;align-items:flex-end;gap:24px;max-width:640px}.fig .nb{position:static;height:150px;flex:none}.fig p{font-size:30px;line-height:1.15;max-width:11em;padding-bottom:14px}
 dl{display:flex;flex-wrap:wrap;gap:16px 44px}dt{font-weight:700}
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--H)*0.05) 3vw;align-items:start}.wall .scr{position:relative;width:100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.wall .scr:first-child{grid-column:1/-1}

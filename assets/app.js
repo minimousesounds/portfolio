@@ -18,7 +18,7 @@
   function src(im, l) { return 'img/cases/' + (l === 'en' ? 'en/' : '') + im.dataset.shot + '-' + im.dataset.i + '.jpg'; }
   function seen(e) { var r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; }
   function apply(l) {
-    lang = l; root.lang = l; var T = S[l];
+    lang = l; root.lang = l; root.classList.toggle('neg', l === 'en'); INK.neg(l === 'en'); var T = S[l];
     all('[data-t]').forEach(function (e) { var v = T[e.dataset.t]; if (v == null) console.error('нет текста', l, e.dataset.t); e.textContent = v || ''; });
     all('[data-href]').forEach(function (e) { e.href = T[e.dataset.href]; });
     all('[data-uac]').forEach(function (e) { e.href = 'https://minimousesounds.github.io/portfolio-uac/?lang=' + l + e.dataset.uac; });
@@ -31,16 +31,9 @@
     if (page === 'home') { document.title = T['hero.title']; $('meta[name=description]').content = T['meta.desc']; }
     else { var h = $('#head h1'); document.title = h.textContent.replace(/\.$/, '') + ', ' + (l === 'ru' ? 'Тимур Шафигуллин' : 'Timur Shafigullin'); }
   }
-  // язык при первом открытии: из России и стран СНГ русский, из любой другой страны английский. Страна видна по часовому поясу. Грузия не в СНГ, там решает язык браузера
-  function home() {
-    var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { }
-    if (/^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Ulyanovsk|Astrakhan|Volgograd|Kirov|Simferopol|Minsk|Chisinau|Tiraspol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qyzylorda|Qostanay|Kostanay|Aqtobe|Aqtau|Atyrau|Oral|Bishkek|Dushanbe|Tashkent|Samarkand|Yerevan|Baku|Ashgabat|Ashkhabad)|W-SU)$/.test(z)) return 'ru';
-    if (!z || /^(UTC|GMT|Etc\/|Asia\/Tbilisi)/.test(z)) return /^(ru|be|uk|kk|tt|ky|hy|az|uz|tg)\b/.test(navigator.language || '') ? 'ru' : 'en';
-    return 'en';
-  }
-  var first = /[?&]lang=(ru|en)/.exec(location.search), saved = null;
-  try { if (first) sessionStorage.setItem('lang', first[1]); saved = sessionStorage.getItem('lang') || localStorage.getItem('lang'); } catch (e) { }
-  apply(first ? first[1] : saved === 'ru' || saved === 'en' ? saved : home());
+  apply(window.LANG || 'ru');
+  // вернулись кнопкой «Назад», а язык за это время сменили на другой странице
+  addEventListener('pageshow', function (e) { var l; if (e.persisted) { try { l = sessionStorage.getItem('lang'); } catch (x) { } if (l && l !== lang) apply(l); } });
 
   // край кляксы: круг, который неровно растёт и пускает потёки
   function blot(x, y) {
@@ -64,9 +57,8 @@
     // сначала подгружаем видимые экраны на новом языке, чтобы под кляксой не мелькали пустые места
     var pics = all('img[data-shot]').filter(seen).map(function (im) { var p = new Image(); p.src = src(im, l); return p.decode().catch(function () { }); });
     Promise.race([Promise.all(pics), new Promise(function (r) { setTimeout(r, 700); })]).then(function () {
-      return wave(x, y, 850, function () { root.classList.add('neg'); INK.neg(true); apply(l); INK.now(); });
-    }).then(function () { return wave(x, y, 700, function () { root.classList.remove('neg'); INK.neg(false); INK.now(); }); })
-      .catch(function (e) { console.error(e); root.classList.remove('neg'); INK.neg(false); if (lang !== l) apply(l); }).then(function () { busy = false; });
+      return wave(x, y, 950, function () { apply(l); INK.now(); });
+    }).catch(function (e) { console.error(e); if (lang !== l) apply(l); }).then(function () { busy = false; });
   }
   all('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { var r = b.getBoundingClientRect(); speak(b.dataset.lang, r.left + r.width / 2, r.top + r.height / 2); }); });
   all('[data-lang]').forEach(function (b) { b.addEventListener('pointerenter', function () { all('img[data-shot]').filter(seen).forEach(function (im) { new Image().src = src(im, b.dataset.lang); }); }); });

@@ -1,9 +1,9 @@
 // Рисунки. Один общий WebGL рисует все, а на странице лежат обычные canvas: так браузер не упирается в лимит контекстов.
-// Рисунок сам не двигается. Под курсором по фигуре растекается негатив. При смене языка весь рисунок меняет цвета.
+// Рисунок сам не двигается. Под курсором по фигуре растекается негатив. В английской версии весь рисунок в негативе.
 (function () {
   var SIZE = { runner: [1264, 1208], orc: [1031, 1236], crew: [1506, 981], guard: [1080, 1552], bar: [2000, 1386], dragon: [1600, 1375], fisher: [1536, 1152], worker: [852, 1224], cosmo: [951, 1375], mech: [768, 1488], scholar: [1280, 1280], parts: [996, 1464], boss: [1127, 1521] };
   var FLAT = { bar: 1, parts: 1 }, PAD = .07, NP = 12, KEEP = 5;
-  var K = [.043, .039, .047], W = [1, 1, 1], R = [.784, .075, .11], THEME = { w: [K, W, W], r: [K, R, W], k: [W, K, K] }, NEG = { w: [W, K, K], r: [W, K, K], k: [K, W, W] };
+  var K = [.043, .039, .047], W = [1, 1, 1], R = [.784, .075, .11], THEME = { w: [K, W, W], r: [K, R, W], k: [W, K, K] }, NEG = { w: [W, K, K], r: [W, R, K], k: [K, W, W] };
   var VS = 'attribute vec2 p;varying vec2 u,s;uniform float a,o;void main(){vec2 q=mix(vec2(-o),vec2(1.+o),p);u=q;s=q*vec2(1.,a);gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0,1);}';
   var FS = 'precision highp float;varying vec2 u,s;uniform sampler2D t,f;uniform vec3 c,g,v;uniform float o,q;uniform vec3 b[12];' +
     'float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),r=fract(p);r=r*r*(3.-2.*r);return mix(mix(h(i),h(i+vec2(1,0)),r.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),r.x),r.y);}' +
