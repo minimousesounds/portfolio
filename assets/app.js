@@ -15,7 +15,7 @@
   document.body.prepend(f);
 
   /* Язык */
-  function src(im, l) { return 'img/cases/' + (l === 'en' ? 'en/' : '') + im.dataset.shot + '-' + im.dataset.i + '.jpg'; }
+  function src(im, l) { return im.dataset.p ? 'img/' + im.dataset.p.replace('/', l === 'en' ? '/en/' : '/') + '.webp' : 'img/cases/' + (l === 'en' ? 'en/' : '') + im.dataset.shot + '-' + im.dataset.i + '.jpg'; }
   function seen(e) { var r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; }
   function apply(l) {
     lang = l; root.lang = l; root.classList.toggle('neg', l === 'en'); INK.neg(l === 'en'); var T = S[l];
@@ -25,6 +25,7 @@
     all('[data-label]').forEach(function (e) { e.setAttribute('aria-label', T[e.dataset.label]); });
     all('[data-say-ru]').forEach(function (e) { e.textContent = e.dataset[l === 'ru' ? 'sayRu' : 'sayEn']; });
     all('img[data-shot]').forEach(function (im) { im.src = src(im, l); im.alt = T.alt + ' ' + im.dataset.i; });
+    all('img[data-p]').forEach(function (im) { im.src = src(im, l); });
     all('.scr[data-n]').forEach(function (b) { b.setAttribute('aria-label', T['z.open'] + ' ' + b.dataset.n); });
     all('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
     words.forEach(function (w) { var v = w.dataset[l]; if (w._w === v) return; w._w = v; var on = w._d; L.write(w, v); if (on) L.draw(w, 0); });
@@ -55,13 +56,13 @@
     if (!document.startViewTransition || still) { apply(l); return; }
     busy = true;
     // сначала подгружаем видимые экраны на новом языке, чтобы под кляксой не мелькали пустые места
-    var pics = all('img[data-shot]').filter(seen).map(function (im) { var p = new Image(); p.src = src(im, l); return p.decode().catch(function () { }); });
+    var pics = all('img[data-shot],img[data-p]').filter(seen).map(function (im) { var p = new Image(); p.src = src(im, l); return p.decode().catch(function () { }); });
     Promise.race([Promise.all(pics), new Promise(function (r) { setTimeout(r, 700); })]).then(function () {
       return wave(x, y, 950, function () { apply(l); INK.now(); });
     }).catch(function (e) { console.error(e); if (lang !== l) apply(l); }).then(function () { busy = false; });
   }
   all('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { var r = b.getBoundingClientRect(); speak(b.dataset.lang, r.left + r.width / 2, r.top + r.height / 2); }); });
-  all('[data-lang]').forEach(function (b) { b.addEventListener('pointerenter', function () { all('img[data-shot]').filter(seen).forEach(function (im) { new Image().src = src(im, b.dataset.lang); }); }); });
+  all('[data-lang]').forEach(function (b) { b.addEventListener('pointerenter', function () { all('img[data-shot],img[data-p]').filter(seen).forEach(function (im) { new Image().src = src(im, b.dataset.lang); }); }); });
 
   /* Буквы и разделы */
   all('[data-f]').forEach(INK.mount);
